@@ -10,4 +10,5 @@
 - id: REQ-VLAN-001
   text: Frames shall be forwarded only to ports that are members of the ingress VLAN.
 - id: REQ-VLAN-002
-  text: An untagged frame shall stay inside the native VLAN of its ingress port.
+  text: An untagged frame shall stay inside the native VLAN of its ingress port.- id: REQ-L2-099
+  text: Demo requirement that has no test yet.
