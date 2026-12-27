@@ -1,0 +1,20 @@
+name: tests
+on: [push, pull_request]        # run on every push and pull request
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest      # a fresh Linux machine, so nothing "works only on mine"
+    steps:
+      - uses: actions/checkout@v4          # get your code
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python3 tools/trace_check.py   # gate: every requirement has a test
+      - run: python3 -m pytest -q --junitxml=artifacts/pytest.xml
+      - run: python3 -m robot --pythonpath dut --outputdir artifacts/robot robot
+      - uses: actions/upload-artifact@v4    # keep the reports even if a test fails
+        if: always()
+        with:
+          name: reports
+          path: artifacts/

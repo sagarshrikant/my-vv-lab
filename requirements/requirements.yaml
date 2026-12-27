@@ -1,0 +1,13 @@
+# One entry per requirement. id = the label we put on tests.
+- id: REQ-L2-001
+  text: A frame for a known destination MAC shall leave only through the port where that MAC was learned.
+- id: REQ-L2-002
+  text: A frame for an unknown destination MAC shall be flooded to all other ports of the same VLAN.
+- id: REQ-L2-003
+  text: A frame whose destination is behind its ingress port shall not be forwarded.
+- id: REQ-L2-004
+  text: The switch shall age out a learned MAC address after the configured aging time.
+- id: REQ-VLAN-001
+  text: Frames shall be forwarded only to ports that are members of the ingress VLAN.
+- id: REQ-VLAN-002
+  text: An untagged frame shall stay inside the native VLAN of its ingress port.
